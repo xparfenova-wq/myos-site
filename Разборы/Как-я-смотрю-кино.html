@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>документ</title><style>
+:root { --paper:#efece4; --ink:#1b1a18; --ink2:#6b675f; --red:#d7261e; --white:#f8f6f1; }
+* { box-sizing:border-box; } html { background:var(--paper); }
+body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding: 24px; color:var(--ink); background:var(--paper);
+  font-family:'Geist Mono','JetBrains Mono',ui-monospace,Menlo,monospace; font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+.card { width:100%; max-width:420px; background:var(--white); padding: 28px 24px 22px; box-shadow:0 10px 28px rgba(0,0,0,.14); position:relative; transform:rotate(-.6deg); }
+.card::before { content:""; position:absolute; top:-12px; left:40px; width:100px; height:26px; background:rgba(255,255,255,.7); box-shadow:0 1px 2px rgba(0,0,0,.1); transform:rotate(-3deg); }
+h1 { font-weight:200; font-size:40px; letter-spacing:.18em; margin:0 0 6px; }
+p { margin:0 0 14px; font-size:13px; color:var(--ink2); }
+input[type=password] { width:100%; font:inherit; font-size:18px; padding:12px 14px; border:1px solid var(--ink); background:#fff; outline:none; border-radius:0; -webkit-appearance:none; }
+input[type=password]:focus { border-color:var(--red); }
+label { display:flex; gap:10px; align-items:center; font-size:13px; margin:14px 0 18px; color:var(--ink2); }
+button { font:inherit; font-size:15px; padding:12px 18px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); width:100%; border-radius:0; }
+button:active { background:var(--red); border-color:var(--red); }
+.err { color:var(--red); font-size:13px; min-height:1.4em; margin-top:10px; }
+.k { font-size:12px; color:var(--ink2); letter-spacing:.06em; }
+.k::before { content:"( "; } .k::after { content:" )"; }
+</style></head>
+<body><form class="card" id="f"><h1>myos</h1><p class="k">документ</p>
+<p>страница закрыта. введи наше слово, и она откроется</p>
+<input type="password" id="p" autocomplete="current-password" placeholder="слово" autocapitalize="none" autocorrect="off" spellcheck="false">
+<label><input type="checkbox" id="r" checked> запомнить на этом телефоне</label>
+<button type="submit">открыть</button><div class="err" id="e"></div></form>
+<script id="payload" type="application/json">{"salt": "KL/tQmCmKL0SSvMF7+zL+w==", "iv": "S5fRWS5Kz0tf/mkG", "ct": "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", "iter": 600000, "z": 1}</script>
+<script>const STAMP = "20261210175408"; const SITE_URL = "https://xparfenova-wq.github.io/myos-site/";</script>
+<script>
+(async function () {
+  let data = JSON.parse(document.getElementById('payload').textContent);
+  // Телефон держит страницу в кэше до 10 минут. Спрашиваем у сайта номер сборки мимо кэша,
+  // и если он новее вшитого, забираем свежую страницу и расшифровываем уже её
+  async function freshest() {
+    if (!/^https?:/.test(location.protocol)) return;
+    try {
+      const v = (await (await fetch(SITE_URL + 'version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim();
+      if (v === STAMP) return;
+      const page = await (await fetch(location.href.split('#')[0].split('?')[0] + '?t=' + Date.now(), { cache: 'no-store' })).text();
+      const m = page.match(/<script id="payload" type="application\/json">([\s\S]*?)<\/script>/);
+      if (m) { data = JSON.parse(m[1]); window.__myosFresh = v; }
+    } catch (e) {}
+  }
+  window.addEventListener('pageshow', ev => { if (ev.persisted) location.reload(); });
+  // Вкладка, к которой вернулись через час, сама проверяет, не вышла ли новая сборка, и перезагружается
+  async function recheck() {
+    if (!/^https?:/.test(location.protocol)) return;
+    try {
+      const v = (await (await fetch(SITE_URL + 'version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim();
+      if (v !== STAMP && v !== (window.__myosFresh || '')) location.reload();
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recheck(); });
+  window.addEventListener('focus', recheck);
+  setInterval(() => { if (document.visibilityState === 'visible') recheck(); }, 5 * 60 * 1000);
+  const b64 = s => { const bin = atob(s); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; };
+  const form = document.getElementById('f'), inp = document.getElementById('p'), rem = document.getElementById('r'), err = document.getElementById('e');
+  async function unlock(pw) {
+    const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(data.salt), iterations:data.iter, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(data.iv)}, key, b64(data.ct));
+    if (!data.z) return new TextDecoder().decode(pt);
+    const stream = new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(stream).text();
+  }
+  function show(htmlText) {
+    // Safari: картинки из документа DOMParser после переноса не грузятся, а после document.write теряют
+    // относительные пути. Поэтому все src и href делаем абсолютными ещё в тексте и вставляем в живой документ
+    const base = location.href.split('#')[0];
+    const abs = htmlText.replace(/(src|href)="([^"]+)"/g, (m, attr, val) => {
+      if (/^(https?:|data:|#|mailto:)/.test(val)) return m;
+      try { return attr + '="' + new URL(val, base).href + '"'; } catch (e) { return m; }
+    });
+    const inner = abs.replace(/^[\s\S]*?<html[^>]*>/i, '').replace(/<\/html>\s*$/i, '');
+    document.documentElement.innerHTML = inner;
+    document.documentElement.setAttribute('lang', 'ru');
+    // MYOS_CATALOG_UI
+    if (document.getElementById('catalog-data') && typeof window.myosCatalogCheck !== 'function') {
+
+(()=>{'use strict';
+const data=JSON.parse(document.getElementById('catalog-data').textContent);
+const byId=new Map(data.map(x=>[x.id,x]));
+const aliases=Object.fromEntries(data.flatMap(x=>(x.aliases||[]).map(id=>[id,x.id])));
+const el=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=x=>String(x??'').toLocaleLowerCase('ru').replace(/ё/g,'е');
+let filtered=data, page=0; const size=25;
+for(const field of ['period','project','record_group']){
+ const vals=[...new Set(data.map(x=>x[field==='project'?'project_group':field]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+ for(const v of vals){const o=document.createElement('option');o.value=v;o.textContent=v;el('catalog-'+field).append(o)}
+}
+const dateLabel=d=>/^\d{4}-\d{2}-\d{2}/.test(d||'')?d.slice(0,10).split('-').reverse().join('.'):d||'';
+const source=s=>`<div class="source"><div class="source-title">${esc(s.chat_title||s.chat||('Чат '+s.chat_id))} · ${esc(dateLabel(s.date))} · №${esc(s.message_id)}${s.kind==='ASR'?' · расшифровка записи':''}</div>${s.source_note?`<p class="source-title">${esc(s.source_note)}</p>`:''}${s.quote?`<blockquote>${esc(s.quote)}</blockquote>`:''}</div>`;
+function card(x){return `<section class="catalog-card" id="${esc(x.id)}"><div class="catalog-meta">${esc(x.id)} · ${esc(x.first_date)}${x.last_date&&x.last_date!==x.first_date?' — '+esc(x.last_date):''}<br>${esc(x.project)} · ${esc(x.kind)}</div><h3>${esc(x.title)}</h3><p>${esc(x.content).replace(/\n/g,'<br>')}</p><p><b>Вклад:</b> ${esc(x.authorship)}</p><p><b>Что прослеживается:</b> ${esc(x.stage)}</p>${x.open_trace?`<p>${esc(x.open_trace)}</p>`:''}${x.related_ids?.length?`<p class="catalog-rel">Связанные записи: ${x.related_ids.map(i=>byId.has(i)?`<a href="#${esc(i)}">${esc(i)}</a>`:esc(i)).join(', ')}</p>`:''}<details><summary>Источники и продолжение (${x.sources.length})</summary>${x.sources.map(source).join('')}${x.followup?.length?'<p><b>Продолжение</b></p>'+x.followup.map(s=>`<div class="source"><p>${esc(s.event||s.content||'')}</p>${source(s)}</div>`).join(''):''}</details></section>`}
+function draw(){
+ const first=page*size, shown=filtered.slice(first,first+size);
+ el('catalog-list').innerHTML=shown.length?shown.map(card).join(''):'<p class="catalog-empty">Ничего не найдено. Попробуй другое слово или сбрось фильтры.</p>';
+ el('catalog-count').textContent=filtered.length?`Показаны ${first+1}–${first+shown.length} из ${filtered.length} записей`:'0 записей';
+ el('catalog-prev').disabled=page===0;el('catalog-next').disabled=first+size>=filtered.length;
+ el('catalog-page').textContent=`${page+1} / ${Math.max(1,Math.ceil(filtered.length/size))}`;
+}
+function apply(){const q=norm(el('catalog-query').value).split(/\s+/).filter(Boolean),p=el('catalog-period').value,j=el('catalog-project').value,g=el('catalog-record_group').value;
+ filtered=data.filter(x=>(!p||x.period===p)&&(!j||x.project_group===j)&&(!g||x.record_group===g)&&q.every(w=>x._search.includes(w)));page=0;draw()}
+function hash(){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){return}id=aliases[id]||id;if(!byId.has(id))return;const x=byId.get(id);el('catalog-query').value='';el('catalog-period').value='';el('catalog-project').value='';el('catalog-record_group').value='';filtered=data;page=Math.floor(data.indexOf(x)/size);draw();requestAnimationFrame(()=>el(id)?.scrollIntoView({block:'start'}))}
+for(const x of data)x._search=norm([x.id,...(x.aliases||[]),x.title,x.content,x.project,x.kind,x.record_group,x.authorship,x.stage,...x.sources.map(s=>(s.chat_title||'')+' '+(s.quote||'')),...(x.followup||[]).map(s=>(s.event||'')+' '+(s.quote||''))].join(' '));
+el('catalog-query').addEventListener('input',apply);for(const field of ['period','project','record_group'])el('catalog-'+field).addEventListener('change',apply);
+el('catalog-reset').addEventListener('click',()=>{el('catalog-query').value='';for(const field of ['period','project','record_group'])el('catalog-'+field).value='';history.replaceState(null,'',location.pathname+location.search);apply()});
+for(const [id,delta] of [['catalog-prev',-1],['catalog-next',1]])el(id).addEventListener('click',()=>{page+=delta;draw();el('catalog-count').scrollIntoView({block:'start'})});
+window.addEventListener('hashchange',hash);
+const initialQuery=new URLSearchParams(location.search).get('q');
+if(initialQuery){el('catalog-query').value=initialQuery;apply()}else{draw()}hash();
+window.myosCatalogCheck=()=>({total:data.length,visible:document.querySelectorAll('.catalog-card').length,filtered:filtered.length,page,hasSource:!!document.querySelector('details .source'),idsUnique:byId.size===data.length,projectOptions:el('catalog-project').options.length,kindOptions:el('catalog-record_group').options.length});
+})();
+
+    }
+
+    // Картинки ленивые: грузятся, когда до них долистали. Плохой считается только та, что не открылась
+    // ни лёгкой копией, ни повтором через три секунды, ни исходным файлом
+    const imgs = [...document.querySelectorAll('img')];
+    const failed = new Set();
+    const ua = navigator.userAgent;
+    const os = (ua.match(/OS (\d+[_\d]*) like Mac/) || [,''])[1].replace(/_/g, '.');
+    const where = /Telegram/i.test(ua) ? 'telegram' : (/CriOS/.test(ua) ? 'chrome' : (/Safari/.test(ua) ? 'safari' : 'другой'));
+    const nav = document.querySelector('.myos-nav .mid');
+    const tag = document.createElement('a'); tag.className = 'diag'; tag.style.cssText = 'color:#b5b0a4;font-size:11px';
+    if (nav && imgs.length) nav.appendChild(tag);
+    let banner = null;
+    function report() {
+      const ok = imgs.filter(i => i.complete && i.naturalWidth > 0).length;
+      tag.textContent = 'фото ' + ok + '/' + imgs.length;
+      tag.style.color = failed.size ? '#d7261e' : '#b5b0a4';
+      if (failed.size) {
+        if (!banner) {
+          banner = document.createElement('div');
+          banner.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:60;background:#f8f6f1;border-bottom:1px solid #d7261e;color:#d7261e;font:12px/1.5 monospace;padding:10px 14px';
+          document.body.appendChild(banner);
+        }
+        banner.textContent = 'не открылись картинки: ' + failed.size + ' из ' + imgs.length + ' · ' + where + (os ? ' · iOS ' + os : '') + ' · сделай скриншот этой строки и пришли зае';
+      }
+    }
+    imgs.forEach(img => {
+      img.addEventListener('load', report);
+      img.addEventListener('error', () => {
+        const step = +(img.dataset.step || 0); img.dataset.step = step + 1;
+        const light = img.getAttribute('src').split('?')[0];
+        if (step === 0) setTimeout(() => img.setAttribute('src', light + '?r=' + Date.now()), 3000);
+        else if (step === 1 && img.dataset.orig) img.setAttribute('src', img.dataset.orig);
+        else { failed.add(img); report(); }
+      });
+    });
+    report();
+    window.scrollTo(0, 0);
+
+(function () {
+  const root = document.querySelector('[data-kopilka]');
+  if (!root || root.dataset.ready === '1') return;
+  root.dataset.ready = '1';
+  const search = root.querySelector('[data-search]');
+  const cards = [...root.querySelectorAll('[data-entry]')];
+  const tabs = [...root.querySelectorAll('[data-category]')];
+  let category = 'все';
+  const fold = value => value.toLocaleLowerCase('ru').replace(/ё/g, 'е');
+  function refresh() {
+    const words = fold(search.value.trim()).split(/\s+/).filter(Boolean);
+    let count = 0;
+    cards.forEach(card => {
+      const fits = (category === 'все' || card.dataset.kind === category) &&
+        words.every(word => fold(card.textContent).includes(word));
+      card.hidden = !fits;
+      if (fits) count++;
+    });
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.category === category)));
+    root.querySelector('[data-count]').textContent = 'показано: ' + count + ' из ' + cards.length;
+    root.querySelector('[data-empty]').hidden = count !== 0;
+  }
+  function reset() {
+    category = 'все'; search.value = ''; refresh();
+  }
+  search.addEventListener('input', refresh);
+  tabs.forEach(tab => tab.addEventListener('click', () => { category = tab.dataset.category; refresh(); }));
+  root.querySelector('[data-reset]').addEventListener('click', reset);
+  root.querySelector('[data-empty-reset]').addEventListener('click', () => { reset(); search.focus(); });
+  root.querySelector('[data-expand]').addEventListener('click', () => {
+    const visible = cards.filter(card => !card.hidden);
+    const shouldOpen = visible.some(card => !card.open);
+    visible.forEach(card => { card.open = shouldOpen; });
+    root.querySelector('[data-expand]').textContent = shouldOpen ? 'свернуть мысли' : 'развернуть мысли';
+  });
+  function openHash() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+    const card = cards.find(item => item.id === id);
+    if (!card) return;
+    reset(); card.open = true;
+    requestAnimationFrame(() => card.scrollIntoView({block:'start', behavior:'auto'}));
+  }
+  window.addEventListener('hashchange', openHash);
+  refresh(); openHash();
+})();
+
+    // Восстанавливаем место после смены содержимого, шрифтов и размеров изображений.
+    let hashId;
+    try { hashId = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+    const hashTarget = hashId && document.getElementById(hashId);
+    if (hashTarget) {
+      if (hashTarget.tagName === 'DETAILS') hashTarget.open = true;
+      [...document.images].filter(img => img.compareDocumentPosition(hashTarget) & Node.DOCUMENT_POSITION_FOLLOWING)
+        .forEach(img => { img.loading = 'eager'; });
+      document.documentElement.style.scrollBehavior = 'auto';
+      const started = performance.now();
+      let previous = -1, stable = 0, timer;
+      const stop = () => clearInterval(timer);
+      const place = () => {
+        const position = hashTarget.getBoundingClientRect().top + window.scrollY;
+        stable = Math.abs(position - previous) < 1 ? stable + 1 : 0;
+        previous = position;
+        window.scrollTo(0, Math.max(0, position - 24));
+        const elapsed = performance.now() - started;
+        if (elapsed > 5000 || (elapsed > 2000 && stable >= 3)) stop();
+      };
+      timer = setInterval(place, 200);
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(name =>
+        window.addEventListener(name, stop, {once:true, passive:true}));
+      place();
+    }
+
+  }
+  // Телефон сам ставит заглавную в начале, вставляет двойной пробел или ё. Слово шифруется строчными,
+  // поэтому ввод приводим к тому же виду, а как набрано пробуем вторым
+  const norm = s => s.normalize('NFC').replace(/[\s\u00a0]+/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  async function go(pw, remember) {
+    err.textContent = 'открываю…';
+    await freshest();
+    let htmlText;
+    const tries = [...new Set([norm(pw), pw])];
+    for (const t of tries) { try { htmlText = await unlock(t); pw = t; break; } catch (e) {} }
+    if (htmlText === undefined) { err.textContent = 'не то слово, попробуй ещё'; try { localStorage.removeItem('myos_pw'); } catch (x) {} return; }
+    if (remember) { try { localStorage.setItem('myos_pw', pw); } catch (e) {} }
+    show(htmlText);
+  }
+  form.addEventListener('submit', ev => { ev.preventDefault(); go(inp.value.trim(), rem.checked); });
+  let saved = null; try { saved = localStorage.getItem('myos_pw'); } catch (e) {}
+  let fromHash = null; try { fromHash = new URLSearchParams(location.hash.slice(1)).get('k'); } catch (e) {}
+  if (fromHash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} go(fromHash, true); }
+  else if (saved) { go(saved, true); } else { inp.focus(); }
+})();
+</script></body></html>
